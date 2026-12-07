@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>gnome-wayland-coordinate-grabber - Fedora/GNOME Wayland</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background: #0d1117; color: #c9d1d9; line-height: 1.6; }
+h1 { color: #ff4444; font-size: 2.5em; margin-bottom: 0; }
+.subtitle { color: #8b949e; font-size: 1.2em; margin-top: 5px; }
+pre { background: #161b22; border: 1px solid #30363d; padding: 16px; border-radius: 8px; overflow-x: auto; }
+code { color: #79c0ff; }
+a { color: #58a6ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.install { background: #161b22; border: 1px solid #ff4444; padding: 20px; border-radius: 12px; margin: 30px 0; }
+.demo { text-align: center; margin: 40px 0; padding: 30px; background: #161b22; border-radius: 12px; }
+.red-dot { width: 20px; height: 20px; background: #ff4444; border-radius: 50%; display: inline-block; box-shadow: 0 0 20px #ff4444; animation: float 3s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0) translateX(-30px); } 50% { transform: translateY(-10px) translateX(30px); } }
+.badge { display: inline-block; background: #238636; color: white; padding: 4px 10px; border-radius: 20px; font-size: 0.8em; margin: 5px; }
+ul { padding-left: 20px; }
+li { margin: 8px 0; }
+.footer { margin-top: 50px; padding-top: 20px; border-top: 1px solid #30363d; text-align: center; color: #8b949e; font-size: 0.9em; }
+</style>
+</head>
+<body>
+
+<h1>🔴 gnome-wayland-coordinate-grabber</h1>
+<p class="subtitle">Red dot coordinate grabber that actually works on GNOME Wayland</p>
+
+<div>
+<span class="badge">Fedora 45 Tested</span>
+<span class="badge">GNOME Wayland</span>
+<span class="badge">Python / Tkinter</span>
+<span class="badge">MIT License</span>
+</div>
+
+<div class="demo">
+<div class="red-dot"></div>
+<p><strong>Red dot follows your cursor • Click to get coordinates • Esc to quit</strong></p>
+</div>
+
+<h2>Why needed?</h2>
+<ul>
+<li><code>slurp</code> doesn't work on GNOME</li>
+<li><code>xdotool</code> doesn't work on Wayland</li>
+<li>This works with standard <code>tkinter</code> only - no extra dependencies</li>
+</ul>
+
+<h2>Tested</h2>
+<ul>
+<li>✅ Fedora 45 / GNOME Wayland / 1920x1080 100%</li>
+<li>✅ Corner test: (0,0) → (1919,0) → (1919,1079) → (0,1079) Perfect</li>
+<li>✅ Ubuntu 22.04+ GNOME Wayland</li>
+</ul>
+
+<div class="install">
+<h2>📦 Install (one-liner)</h2>
+<pre><code>curl -fsSL https://raw.githubusercontent.com/nukolab-365/gnome-wayland-coordinate-grabber/main/install.sh | bash
+gnome-wayland-coordinate-grabber</code></pre>
+</div>
+
+<h2>Usage</h2>
+<pre><code>gnome-wayland-coordinate-grabber
+# or
+get_coord2
+
+# - Red dot follows cursor
+# - Click to get coordinates
+# - Press Esc to quit</code></pre>
+
+<h2>For pyautogui users</h2>
+<pre><code>import pyautogui
+
+# Output from tool:
+# [Continuous] X = 123, Y = 456
+
+pyautogui.click(123, 456)</code></pre>
+
+<h2>Links</h2>
+<ul>
+<li><a href="https://github.com/nukolab-365/gnome-wayland-coordinate-grabber">GitHub Repository</a></li>
+<li><a href="https://github.com/nukolab-365/gnome-wayland-coordinate-grabber/blob/main/README_ja.md">日本語 README</a></li>
+<li><a href="https://www.reddit.com/r/Fedora/comments/">r/Fedora Discussion</a></li>
+</ul>
+
+<div class="footer">
+<p>MIT License | Created for Fedora 45 GNOME Wayland users</p>
+<p>Hosted on <a href="https://pages.github.com/">GitHub Pages</a></p>
+</div>
+
+</body>
+</html>
