@@ -1,7 +1,7 @@
 import tkinter as tk
 import sys
 
-# Windowsで表示倍率(DPI)による座標ずれを防ぐ
+# Prevent coordinate misalignment due to display scaling (DPI) on Windows
 if sys.platform == "win32":
     import ctypes
     try:
@@ -12,7 +12,6 @@ if sys.platform == "win32":
         except Exception:
             pass
 
-
 class ClickCoordinateGrabber:
     def __init__(self):
         self.size = 24
@@ -21,7 +20,7 @@ class ClickCoordinateGrabber:
         self.root = tk.Tk()
         self.root.overrideredirect(True)
         self.root.attributes("-topmost", True)
-        self.root.attributes("-alpha", 0.8)  # 見やすい不透明度
+        self.root.attributes("-alpha", 0.8)  # Semi-transparent for visibility
         self.root.geometry(f"{self.size}x{self.size}+0+0")
 
         self.canvas = tk.Canvas(
@@ -34,15 +33,15 @@ class ClickCoordinateGrabber:
             fill="#ff0000", outline="#800000", width=2
         )
 
-        # イベントのバインド
+        # Bind events
         self.root.bind("<Button-1>", self.on_click)
         self.root.bind("<Escape>", self.on_escape)
         self.root.protocol("WM_DELETE_WINDOW", self.on_escape)
 
-        # Escキーを受け取れるようにフォーカスを要求
+        # Request focus to receive Esc key events
         self.root.after(100, self.focus_window)
 
-        # ポインタ追従を定期更新（Motionイベントに頼らない）
+        # Periodically update pointer following (not relying on Motion events)
         self.follow_pointer()
         self.root.mainloop()
 
@@ -59,21 +58,20 @@ class ClickCoordinateGrabber:
         self.root.after(15, self.follow_pointer)
 
     def on_click(self, event):
-        # クリックしてもウィンドウは閉じず、座標を出力し続ける
-        print(f"[連続取得] 座標: X = {event.x_root}, Y = {event.y_root}")
+        # Keep window open on click and continue outputting coordinates
+        print(f"Cursor: X={event.x_root}, Y={event.y_root}")
 
     def on_escape(self, event=None):
         if not self.running:
             return
         self.running = False
-        print("\n座標測定ツールを終了します。")
+        print("\nExiting coordinate measurement tool.")
         self.root.destroy()
-
 
 if __name__ == "__main__":
     print("=" * 55)
-    print(" 連続測定モード：ポインタ周辺の座標取得ツール")
-    print(" ・クリックするたびに座標がターミナルに出力されます。")
-    print(" ・終了するにはキーボードの 【 Escキー 】 を押してください。")
+    print(" Continuous measurement mode: Pointer coordinate grabber")
+    print(" - Coordinates are printed to terminal on each click.")
+    print(" - Press [Esc] to exit.")
     print("=" * 55)
     ClickCoordinateGrabber()
